@@ -11,7 +11,7 @@ let state = {
   search: '',
   category: 'all',
   sort: 'featured',
-  maxPrice: 99999,
+  maxPrice: 10000,
   appliedDiscount: 0,
   appliedCode: ''
 };
@@ -498,13 +498,12 @@ document.addEventListener('DOMContentLoaded', () => {
     chipRow.appendChild(btn);
   });
 
-  const maxPriceInData = Math.max(...PRODUCTS.map(p => p.price));
   const priceSlider = document.getElementById('priceFilter');
   priceSlider.min = 500;
-  priceSlider.max = maxPriceInData + 500;          // give a little headroom
-  priceSlider.value = maxPriceInData + 500;
-  state.maxPrice = maxPriceInData + 500;
-  document.getElementById('priceValue').textContent = (maxPriceInData + 500).toLocaleString();
+  priceSlider.max = 10000;
+  priceSlider.value = 10000;
+  state.maxPrice = 10000;
+  document.getElementById('priceValue').textContent = '10,000';
 
   renderProducts();
   renderCart();
