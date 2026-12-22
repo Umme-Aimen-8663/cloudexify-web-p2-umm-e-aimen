@@ -371,6 +371,8 @@ function startCountdown(){
   const sEl = document.getElementById('cdSecs');
   const label = document.getElementById('cdLabel');
 
+  let timer;
+
   function tick(){
     const diff = DROP_TARGET - Date.now();
     if (diff <= 0){
@@ -388,7 +390,7 @@ function startCountdown(){
     sEl.textContent = String(s).padStart(2, '0');
   }
   tick();
-  const timer = setInterval(tick, 1000);
+  timer = setInterval(tick, 1000);
 }
 
 /* ---------------- ember particles (hero canvas) ---------------- */
